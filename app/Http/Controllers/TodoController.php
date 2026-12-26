@@ -20,8 +20,6 @@ class TodoController extends Controller
     // POST /api/todos
     public function store(Request $request)
     {
-        Log::info('Creating new todo', ['request' => $request->all()]);
-
         $validated = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'nullable|string',
@@ -51,8 +49,6 @@ class TodoController extends Controller
     // PUT /api/todos/{id}
     public function update(Request $request, $id)
     {
-        Log::info("Updating todo with ID: {$id}", ['request' => $request->all()]);
-
         $todo = Todo::findOrFail($id);
 
         $validated = $request->validate([
@@ -70,8 +66,8 @@ class TodoController extends Controller
     // DELETE /api/todos/{id}
     public function destroy($id)
     {
-        Log::info("Deleting todo with ID: {$id}");
-        Todo::destroy($id);
+        $todo = Todo::findOrFail($id);
+        $todo->delete();
         Log::info("Todo deleted", ['id' => $id]);
         return response()->json(['message' => 'Todo deleted.'], 200);
     }
